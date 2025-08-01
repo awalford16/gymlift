@@ -25,6 +25,7 @@ export default function CreateRoutineScreen() {
   const [customExerciseName, setCustomExerciseName] = useState('');
   const [customExerciseCategory, setCustomExerciseCategory] = useState('');
   const [allExercises, setAllExercises] = useState<Exercise[]>([]);
+  const [searchQuery, setSearchQuery] = useState('');
   const router = useRouter();
 
   useEffect(() => {
@@ -35,6 +36,11 @@ export default function CreateRoutineScreen() {
     const customExercises = await StorageUtils.getCustomExercises();
     setAllExercises([...PREDEFINED_EXERCISES, ...customExercises]);
   };
+
+  const filteredExercises = allExercises.filter(exercise => 
+    exercise.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+    exercise.category.toLowerCase().includes(searchQuery.toLowerCase())
+  );
 
   const addExerciseToRoutine = (exercise: Exercise) => {
     const workoutExercise: WorkoutExercise = {
@@ -50,6 +56,12 @@ export default function CreateRoutineScreen() {
     };
     setSelectedExercises([...selectedExercises, workoutExercise]);
     setShowExerciseModal(false);
+    setSearchQuery('');
+  };
+
+  const closeExerciseModal = () => {
+    setShowExerciseModal(false);
+    setSearchQuery('');
   };
 
   const removeExercise = (id: string) => {
@@ -239,7 +251,7 @@ export default function CreateRoutineScreen() {
       <Modal visible={showExerciseModal} animationType="slide">
         <SafeAreaView style={styles.modalContainer}>
           <View style={styles.modalHeader}>
-            <TouchableOpacity onPress={() => setShowExerciseModal(false)}>
+            <TouchableOpacity onPress={closeExerciseModal}>
               <Text style={styles.cancelButton}>Cancel</Text>
             </TouchableOpacity>
             <Text style={styles.modalTitle}>Select Exercise</Text>
@@ -248,8 +260,23 @@ export default function CreateRoutineScreen() {
             </TouchableOpacity>
           </View>
           
+          <View style={styles.searchContainer}>
+            <Ionicons name="search" size={20} color="#666" style={styles.searchIcon} />
+            <TextInput
+              style={styles.searchInput}
+              placeholder="Search exercises..."
+              value={searchQuery}
+              onChangeText={setSearchQuery}
+            />
+            {searchQuery.length > 0 && (
+              <TouchableOpacity onPress={() => setSearchQuery('')}>
+                <Ionicons name="close-circle" size={20} color="#666" />
+              </TouchableOpacity>
+            )}
+          </View>
+          
           <FlatList
-            data={allExercises}
+            data={filteredExercises}
             renderItem={renderExerciseItem}
             keyExtractor={(item) => item.id}
             style={styles.exerciseList}
@@ -465,6 +492,25 @@ const styles = StyleSheet.create({
   addCustomButton: {
     fontSize: 16,
     color: '#007AFF',
+  },
+  searchContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginHorizontal: 20,
+    marginVertical: 12,
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+    backgroundColor: '#f0f0f0',
+    borderRadius: 8,
+    gap: 8,
+  },
+  searchIcon: {
+    marginLeft: 4,
+  },
+  searchInput: {
+    flex: 1,
+    fontSize: 16,
+    color: '#333',
   },
   exerciseList: {
     flex: 1,
