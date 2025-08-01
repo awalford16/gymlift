@@ -169,7 +169,7 @@ export default function WorkoutScreen() {
     // Show completion summary
     Alert.alert(
       'Workout Complete!',
-      `Total weight lifted: ${totalWeight.toFixed(1)} lbs\nDuration: ${duration} minutes`,
+      `Total weight lifted: ${totalWeight.toFixed(1)} kg\nDuration: ${duration} minutes`,
       [{ text: 'OK', onPress: () => router.back() }]
     );
   };
@@ -248,7 +248,7 @@ export default function WorkoutScreen() {
                     keyboardType="numeric"
                     editable={!set.completed}
                   />
-                  <Text style={styles.inputLabel}>lbs</Text>
+                  <Text style={styles.inputLabel}>kg</Text>
                 </View>
                 
                 <Text style={styles.multiply}>×</Text>
@@ -288,7 +288,7 @@ export default function WorkoutScreen() {
           <Text style={styles.statsTitle}>Workout Stats</Text>
           <View style={styles.statsRow}>
             <Text style={styles.statLabel}>Total Weight:</Text>
-            <Text style={styles.statValue}>{calculateTotalWeight().toFixed(1)} lbs</Text>
+            <Text style={styles.statValue}>{calculateTotalWeight().toFixed(1)} kg</Text>
           </View>
           <View style={styles.statsRow}>
             <Text style={styles.statLabel}>Duration:</Text>
