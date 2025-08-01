@@ -313,6 +313,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingHorizontal: 20,
     paddingVertical: 16,
+    paddingTop: 60, // Add extra top padding for iOS status bar
     backgroundColor: 'white',
     borderBottomWidth: 1,
     borderBottomColor: '#e1e1e1',
