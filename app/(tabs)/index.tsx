@@ -59,9 +59,14 @@ export default function HomeScreen() {
     <SafeAreaView style={styles.container}>
       <View style={styles.header}>
         <Text style={styles.title}>Gym Tracker</Text>
-        <TouchableOpacity onPress={() => router.push('/progress')}>
-          <Ionicons name="stats-chart" size={24} color="#007AFF" />
-        </TouchableOpacity>
+        <View style={styles.headerButtons}>
+          <TouchableOpacity onPress={createNewRoutine} style={styles.headerButton}>
+            <Ionicons name="add-circle" size={24} color="#007AFF" />
+          </TouchableOpacity>
+          <TouchableOpacity onPress={() => router.push('/progress')}>
+            <Ionicons name="stats-chart" size={24} color="#007AFF" />
+          </TouchableOpacity>
+        </View>
       </View>
 
       <View style={styles.content}>
@@ -105,6 +110,14 @@ const styles = StyleSheet.create({
     backgroundColor: 'white',
     borderBottomWidth: 1,
     borderBottomColor: '#e1e1e1',
+  },
+  headerButtons: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 16,
+  },
+  headerButton: {
+    padding: 4,
   },
   title: {
     fontSize: 24,
