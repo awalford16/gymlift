@@ -60,10 +60,7 @@ export default function HomeScreen() {
         <Text style={styles.title}>Gym Tracker</Text>
         <View style={styles.headerButtons}>
           <TouchableOpacity onPress={createNewRoutine} style={styles.headerButton}>
-            <Ionicons name="add-circle" size={24} color="#007AFF" />
-          </TouchableOpacity>
-          <TouchableOpacity onPress={() => router.push('/progress')}>
-            <Ionicons name="stats-chart" size={24} color="#007AFF" />
+            <Ionicons name="add-circle" size={24} color="#FF6B35" />
           </TouchableOpacity>
         </View>
       </View>
