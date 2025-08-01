@@ -191,14 +191,14 @@ export default function WorkoutScreen() {
   const currentExercise = exercises[currentExerciseIndex];
 
   return (
-    <SafeAreaView style={styles.container}>
-      <View style={styles.header}>
-        <TouchableOpacity onPress={() => router.back()}>
-          <Ionicons name="arrow-back" size={24} color="#007AFF" />
+    <SafeAreaView style={styles.container} edges={['bottom']}>
+      <View style={styles.navigationHeader}>
+        <TouchableOpacity onPress={() => router.back()} style={styles.backButton}>
+          <Ionicons name="chevron-back" size={28} color="#FF6B35" />
         </TouchableOpacity>
         <Text style={styles.title}>{routine.name}</Text>
-        <TouchableOpacity onPress={finishWorkout}>
-          <Text style={styles.finishButton}>Finish</Text>
+        <TouchableOpacity onPress={finishWorkout} style={styles.finishButton}>
+          <Text style={styles.finishButtonText}>Finish</Text>
         </TouchableOpacity>
       </View>
 
@@ -305,31 +305,42 @@ export default function WorkoutScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: '#1a1a1a',
   },
-  header: {
+  navigationHeader: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    paddingHorizontal: 20,
-    paddingVertical: 16,
-    paddingTop: 60, // Add extra top padding for iOS status bar
-    backgroundColor: 'white',
+    paddingHorizontal: 16,
+    paddingVertical: 12,
+    backgroundColor: '#000000',
     borderBottomWidth: 1,
-    borderBottomColor: '#e1e1e1',
+    borderBottomColor: '#333',
+  },
+  backButton: {
+    padding: 8,
   },
   title: {
     fontSize: 18,
     fontWeight: '600',
-    color: '#333',
+    color: '#FFFFFF',
+    flex: 1,
+    textAlign: 'center',
+    marginHorizontal: 16,
   },
   finishButton: {
+    backgroundColor: '#FF6B35',
+    paddingHorizontal: 16,
+    paddingVertical: 8,
+    borderRadius: 20,
+  },
+  finishButtonText: {
     fontSize: 16,
     fontWeight: '600',
-    color: '#007AFF',
+    color: '#FFFFFF',
   },
   restTimer: {
-    backgroundColor: '#007AFF',
+    backgroundColor: '#FF6B35',
     padding: 20,
     alignItems: 'center',
   },
@@ -345,7 +356,7 @@ const styles = StyleSheet.create({
     marginVertical: 8,
   },
   skipButton: {
-    backgroundColor: 'rgba(255,255,255,0.2)',
+    backgroundColor: 'rgba(0,0,0,0.3)',
     paddingHorizontal: 16,
     paddingVertical: 8,
     borderRadius: 8,
@@ -360,35 +371,37 @@ const styles = StyleSheet.create({
   },
   progressBar: {
     height: 4,
-    backgroundColor: '#e1e1e1',
+    backgroundColor: '#333',
     borderRadius: 2,
     marginBottom: 8,
   },
   progressBarFill: {
     height: '100%',
-    backgroundColor: '#007AFF',
+    backgroundColor: '#FF6B35',
     borderRadius: 2,
   },
   progressText: {
     textAlign: 'center',
-    color: '#666',
+    color: '#CCCCCC',
     marginBottom: 20,
   },
   exerciseCard: {
-    backgroundColor: 'white',
+    backgroundColor: '#2a2a2a',
     borderRadius: 12,
     padding: 20,
     marginBottom: 16,
+    borderWidth: 1,
+    borderColor: '#333',
   },
   exerciseName: {
     fontSize: 20,
     fontWeight: 'bold',
-    color: '#333',
+    color: '#FFFFFF',
     marginBottom: 4,
   },
   exerciseCategory: {
     fontSize: 14,
-    color: '#666',
+    color: '#CCCCCC',
     marginBottom: 16,
   },
   setsContainer: {
@@ -399,24 +412,26 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingVertical: 12,
     paddingHorizontal: 16,
-    backgroundColor: '#f8f8f8',
+    backgroundColor: '#1a1a1a',
     borderRadius: 8,
     gap: 12,
+    borderWidth: 1,
+    borderColor: '#333',
   },
   activeSetRow: {
-    backgroundColor: '#e3f2fd',
+    backgroundColor: '#2a1a0a',
     borderWidth: 2,
-    borderColor: '#007AFF',
+    borderColor: '#FF6B35',
   },
   completedSetRow: {
-    backgroundColor: '#e8f5e8',
+    backgroundColor: '#1a2a1a',
     borderWidth: 2,
     borderColor: '#4CAF50',
   },
   setNumber: {
     fontSize: 14,
     fontWeight: '600',
-    color: '#333',
+    color: '#FFFFFF',
     minWidth: 40,
   },
   inputContainer: {
@@ -425,22 +440,23 @@ const styles = StyleSheet.create({
   },
   input: {
     borderWidth: 1,
-    borderColor: '#ddd',
+    borderColor: '#555',
     borderRadius: 6,
     padding: 8,
     textAlign: 'center',
-    backgroundColor: 'white',
+    backgroundColor: '#333',
     fontSize: 16,
     minWidth: 60,
+    color: '#FFFFFF',
   },
   inputLabel: {
     fontSize: 12,
-    color: '#666',
+    color: '#CCCCCC',
     marginTop: 2,
   },
   multiply: {
     fontSize: 16,
-    color: '#666',
+    color: '#CCCCCC',
     fontWeight: '500',
   },
   completeButton: {
@@ -448,24 +464,26 @@ const styles = StyleSheet.create({
     height: 36,
     borderRadius: 18,
     borderWidth: 2,
-    borderColor: '#007AFF',
+    borderColor: '#FF6B35',
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: 'white',
+    backgroundColor: '#2a2a2a',
   },
   completedButton: {
     backgroundColor: '#4CAF50',
     borderColor: '#4CAF50',
   },
   statsCard: {
-    backgroundColor: 'white',
+    backgroundColor: '#2a2a2a',
     borderRadius: 12,
     padding: 20,
+    borderWidth: 1,
+    borderColor: '#333',
   },
   statsTitle: {
     fontSize: 18,
     fontWeight: 'bold',
-    color: '#333',
+    color: '#FFFFFF',
     marginBottom: 12,
   },
   statsRow: {
@@ -475,11 +493,11 @@ const styles = StyleSheet.create({
   },
   statLabel: {
     fontSize: 16,
-    color: '#666',
+    color: '#CCCCCC',
   },
   statValue: {
     fontSize: 16,
     fontWeight: '600',
-    color: '#333',
+    color: '#FF6B35',
   },
 });

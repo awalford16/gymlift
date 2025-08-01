@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect } from 'react';
 import { 
   View, 
@@ -40,20 +39,20 @@ export default function ProgressScreen() {
       new Date(b.completedAt).getTime() - new Date(a.completedAt).getTime()
     ));
     setExerciseHistory(history);
-    
+
     const exercises = [...PREDEFINED_EXERCISES, ...customExercises];
     setAllExercises(exercises);
-    
+
     // Set default selected exercise to the most frequently used one
     if (history.length > 0) {
       const exerciseCounts = history.reduce((acc, h) => {
         acc[h.exerciseId] = (acc[h.exerciseId] || 0) + 1;
         return acc;
       }, {} as Record<string, number>);
-      
+
       const mostUsed = Object.entries(exerciseCounts)
         .sort(([,a], [,b]) => b - a)[0];
-      
+
       if (mostUsed) {
         setSelectedExercise(mostUsed[0]);
       }
@@ -99,7 +98,7 @@ export default function ProgressScreen() {
     if (completedWorkouts.length < 2) return null;
 
     const last10Workouts = completedWorkouts.slice(0, 10).reverse();
-    
+
     const labels = last10Workouts.map(w => {
       const date = new Date(w.completedAt);
       return `${date.getMonth() + 1}/${date.getDate()}`;
@@ -122,7 +121,7 @@ export default function ProgressScreen() {
   const getWeeklyStats = () => {
     const now = new Date();
     const oneWeekAgo = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
-    
+
     const thisWeekWorkouts = completedWorkouts.filter(w => 
       new Date(w.completedAt) >= oneWeekAgo
     );
@@ -159,8 +158,8 @@ export default function ProgressScreen() {
   return (
     <SafeAreaView style={styles.container}>
       <View style={styles.header}>
-        <TouchableOpacity onPress={() => router.push('/(tabs)')}>
-          <Ionicons name="arrow-back" size={24} color="#007AFF" />
+        <TouchableOpacity onPress={() => router.back()}>
+          <Ionicons name="chevron-back" size={28} color="#FF6B35" />
         </TouchableOpacity>
         <Text style={styles.title}>Progress</Text>
         <View style={{ width: 24 }} />

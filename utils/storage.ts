@@ -73,6 +73,7 @@ export const StorageUtils = {
       const workouts = await this.getCompletedWorkouts();
       workouts.push(workout);
       await AsyncStorage.setItem(KEYS.COMPLETED_WORKOUTS, JSON.stringify(workouts));
+      console.log('Workout saved successfully:', workout.routineName);
     } catch (error) {
       console.error('Error saving completed workout:', error);
     }
@@ -94,6 +95,7 @@ export const StorageUtils = {
       const allHistory = await this.getExerciseHistory();
       allHistory.push(history);
       await AsyncStorage.setItem(KEYS.EXERCISE_HISTORY, JSON.stringify(allHistory));
+      console.log('Exercise history saved for:', history.exerciseId);
     } catch (error) {
       console.error('Error saving exercise history:', error);
     }
